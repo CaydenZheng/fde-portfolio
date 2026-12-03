@@ -224,6 +224,9 @@ button:focus:not(:focus-visible) { outline: none; }
   .case-details { margin-top: 24px; }
   .scene-control { min-height: 38px; }
 }
+@media (max-width: 600px), (orientation: landscape) and (pointer: coarse) and (max-height: 600px) {
+  .art-middle, .art-motion { display: none; }
+}
 @media (hover: none), (pointer: coarse) {
   .interaction-hint { display: none; }
   .touch-hint { display: inline; }
