@@ -7,7 +7,7 @@
   const passage = stage.querySelector('.passage');
   const directories = [...passage.querySelectorAll('.directory-group')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const portrait = matchMedia('(max-width: 600px) and (min-height: 600px)');
+  const portrait = matchMedia('(max-width: 600px) and (orientation: portrait)');
   const namespace = 'http://www.w3.org/2000/svg';
   const thought = frames.querySelector('.frame.thoughts');
   const thoughtIndex = [...frames.querySelectorAll('.frame')].indexOf(thought);

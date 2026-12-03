@@ -16,7 +16,7 @@
 #resume .world-records { top: 575px; }
 #resume .world-records > div > span { font: 670 18px/1.2 Arial, "Microsoft YaHei", sans-serif; letter-spacing: .06em; color: #3b514e; }
 #resume .world-sheet .personal-foot { justify-content: flex-end; }
-@media (max-width: 600px) and (min-height: 600px) {
+@media (max-width: 600px) and (orientation: portrait) {
   #resume .world-date { font-size: 24px; }
   #resume .world-records { top: 838px; }
   #resume .world-records > div > span { font-size: 33px; }
@@ -155,8 +155,12 @@
 @media (pointer: coarse) {
   #resume .center { overflow: clip; }
 }
+@media (pointer: coarse), (max-width: 600px) {
+  #resume .minimap { top: 18px; }
+  #resume .resume-footer { bottom: 18px; }
+}
 
-@media (max-width: 600px) and (min-height: 600px) {
+@media (max-width: 600px) and (orientation: portrait) {
   .story-art--wide { display: none; }
   .story-art--portrait { display: block; height: 1500px; }
   .story-art .ink-main { stroke-width: 7.6; }
@@ -265,62 +269,53 @@
 #resume .recruit-hero .education b { color: #474f49; font-weight: 650; }
 #resume .recruit-hero .education small { color: #656e62; font-size: .87em; }
 
-@media (max-width: 600px) and (min-height: 600px) {
-  #resume .frame.first { top: 50%; height: auto; translate: 0 -50%; }
+@media (max-width: 600px) and (orientation: portrait) {
   #resume .recruit-hero {
-    --hero-px: calc(1px / var(--initial-scale, .3));
     display: grid;
-    height: auto;
-    padding: calc(19 * var(--hero-px)) calc(23 * var(--hero-px)) calc(17 * var(--hero-px));
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    padding: 48px 60px 42px;
   }
   #resume .recruit-hero :is(.personal-head, .hero-copy, .education) { position: static; }
   #resume .recruit-hero .personal-head {
-    margin-bottom: calc(23 * var(--hero-px));
-    font-size: calc(13 * var(--hero-px));
+    margin-bottom: 35px;
+    font-size: 40px;
   }
   #resume .recruit-hero .hero-copy { width: auto; }
-  #resume .recruit-hero h1 { font-size: calc(clamp(26px, 7.4vw, 39px) / var(--initial-scale, .3)); }
+  #resume .recruit-hero h1 { font-size: 98px; }
   #resume .recruit-hero .role-subtitle {
-    margin-top: calc(8 * var(--hero-px));
-    font-size: calc(14 * var(--hero-px));
+    margin-top: 11px;
+    font-size: 43px;
   }
   #resume .recruit-hero .evidence {
-    margin-top: calc(21 * var(--hero-px));
-    row-gap: calc(13 * var(--hero-px));
-    padding-left: calc(11 * var(--hero-px));
+    margin-top: 41px;
+    row-gap: 23px;
+    padding-left: 29px;
   }
-  #resume .recruit-hero .evidence dt { font-size: calc(14 * var(--hero-px)); }
+  #resume .recruit-hero .evidence dt { font-size: 43px; }
   #resume .recruit-hero .evidence dd {
-    margin-top: calc(4 * var(--hero-px));
-    font-size: calc(13 * var(--hero-px));
+    margin-top: 6px;
+    font-size: 39px;
+    line-height: 1.43;
   }
-  #resume .recruit-hero .evidence .scores { font-size: calc(11 * var(--hero-px)); }
+  #resume .recruit-hero .evidence .scores { font-size: 34px; }
   #resume .recruit-hero .monogram {
     position: relative;
     inset: auto;
     width: 100%;
-    height: calc(clamp(128px, 41vw, 180px) / var(--initial-scale, .3));
+    height: 100%;
   }
   #resume .recruit-hero .monogram svg {
     position: absolute;
-    left: 50%;
     top: 50%;
-    width: calc(min(69vw, 275px) / var(--initial-scale, .3));
+    left: 50%;
+    width: min(65%, 700px);
     height: auto;
     transform: translate(-50%, -50%);
   }
   #resume .recruit-hero .education {
-    gap: calc(2 * var(--hero-px)) calc(8 * var(--hero-px));
-    font-size: calc(11 * var(--hero-px));
+    gap: 5px 24px;
+    font-size: 35px;
   }
-}
-
-@media (max-width: 600px) and (min-height: 600px) and (max-height: 720px) {
-  #resume .recruit-hero { padding: calc(16 * var(--hero-px)) calc(18 * var(--hero-px)) calc(14 * var(--hero-px)); }
-  #resume .recruit-hero .personal-head { margin-bottom: calc(18 * var(--hero-px)); }
-  #resume .recruit-hero .evidence { margin-top: calc(16 * var(--hero-px)); row-gap: calc(9 * var(--hero-px)); }
-  #resume .recruit-hero .monogram { height: calc(105 * var(--hero-px)); }
-  #resume .recruit-hero .monogram svg { width: calc(min(60vw, 220px) / var(--initial-scale, .3)); }
 }
 
 #resume .experience-layout {
@@ -441,7 +436,7 @@
 #resume .thought-points p + p { margin-top: 7px; }
 #resume .thought-points strong { color: #7e3224; font-weight: 700; }
 
-@media (max-width: 600px) and (min-height: 600px) {
+@media (max-width: 600px) and (orientation: portrait) {
   #resume .experience-layout {
     inset: 173px 60px 92px;
     grid-template-columns: minmax(0, 1fr);

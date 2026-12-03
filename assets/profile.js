@@ -90,6 +90,7 @@
  const scrollPage=top=>window.scrollTo({top,left:0,behavior:'instant'});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const coarse=matchMedia('(pointer: coarse)').matches;
+ const narrowPortrait = matchMedia('(max-width: 600px) and (orientation: portrait)');
  const clamp=(v,min,max)=>Math.min(Math.max(v,min),max);
  const {animate,springValue}=Motion;
  const stage=$('.stage'),frames=$('.frames'),panels=$$('.frame'),touch=$('.touch-scroll');
@@ -116,7 +117,14 @@
  scale.on('change',draw);
  slides.forEach(({el,value})=>value.on('change',v=>el.style.transform=`translateX(${v}px)`));
  function layout(){
-  initial=clamp(Math.min(innerWidth/1300,innerHeight/1020),.2,1);
+  const activeFrame = frameStep ? position / frameStep : 0;
+  const heightScale = innerHeight / 1020;
+  // Reserve the top and bottom rails before fitting the touch track.
+  const availableTrackHeight = stage.clientHeight - 88;
+  const fit = coarse || narrowPortrait.matches
+    ? Math.min(heightScale, availableTrackHeight / frames.offsetHeight)
+    : heightScale;
+  initial = clamp(Math.min(innerWidth / 1300, fit), coarse ? .1 : .2, 1);
   stage.style.setProperty('--initial-scale',initial);
   trackScale=coarse?initial:Math.min(initial,.68);
   frameStep=1240*trackScale;
@@ -124,6 +132,7 @@
   resume.style.height=`${innerHeight+length}px`;
   stage.style.setProperty('--touch-width',`${(1240*(panels.length-1)+1200)*initial+Math.max(0,innerWidth-1200*initial)}px`);
   stage.style.setProperty('--touch-left',`${(innerWidth-1200*initial)/2}px`);
+  if (coarse) touch.scrollLeft = activeFrame * frameStep;
   position=clamp(coarse?touch.scrollLeft:scrollY,0,length);
   scale.jump(scrollScale());
   draw();
