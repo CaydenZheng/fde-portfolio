@@ -580,6 +580,29 @@ button:focus:not(:focus-visible) { outline: none; }
   font-size: clamp(1.12rem, 2.3vw, 1.36rem);
   line-height: 1.34;
 }
+
+/* RAG project detail */
+.rag-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(28px,4vw,48px); row-gap:14px; }
+.rag-part { position:relative; min-width:0; display:grid; grid-row:span 4; grid-template-rows:subgrid; }
+.rag-part + .rag-part::before { content:""; position:absolute; inset-block:0; inset-inline-start:clamp(-24px,-2vw,-14px); width:1px; background:var(--rule); }
+.rag-part h5 { margin:0; display:flex; align-items:baseline; gap:.55em; color:var(--ink); font-size:1.12rem; line-height:1.4; }
+.rag-part h5 span { color:var(--muted); font-size:.78em; font-variant-numeric:tabular-nums; }
+.rag-part dl,.rag-part dd,.rag-part p { margin:0; }
+.rag-part dt { margin:0 0 4px; font-weight:700; }
+.rag-part dd { font-size:.91rem; line-height:1.65; text-wrap:pretty; }
+.rag-part .rag-result { border-top:1px solid #cbd5cb; padding-top:11px; }
+.rag-metric { display:flex; flex-wrap:wrap; align-items:baseline; gap:1px .6em; }
+.rag-metric b { font-size:.87rem; }
+.rag-metric strong { font-size:1.27rem; line-height:1.4; font-variant-numeric:tabular-nums; }
+.rag-part .rag-note { margin-top:5px; font-size:.81rem; line-height:1.55; color:#4b584e; text-wrap:pretty; }
+.rag-part strong,.rag-part dt { color:var(--ink); }
+.rag-part .nowrap { white-space:nowrap; }
+@media(max-width:720px) {
+  .rag-columns { grid-template-columns:1fr; gap:20px; }
+  .rag-part { grid-row:auto; grid-template-rows:auto; gap:12px; }
+  .rag-part + .rag-part { border-top:1px solid #cbd5cb; padding-top:16px; }
+  .rag-part + .rag-part::before { display:none; }
+}
 .evidence-feature {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -872,8 +895,8 @@ button:focus:not(:focus-visible) { outline: none; }
             <dd>驻场梳理客户需求，参与开发、部署和培训。</dd>
           </div>
           <div>
-            <dt>知识 Agent <small>独立开发</small></dt>
-            <dd>接入文档检索与工具调用，用案例评测回答与执行结果。</dd>
+            <dt>私有知识库问答与售后 Agent <small>独立开发</small></dt>
+            <dd>检索私有文档并调用工具，用售后案例评测回答和执行过程。</dd>
           </div>
           <div>
             <dt>MindTrace · 日迹 <small>独立开发</small></dt>
@@ -946,8 +969,8 @@ button:focus:not(:focus-visible) { outline: none; }
               </section>
               <section aria-labelledby="evaluation-title">
                 <h2 id="evaluation-title">Agent 迭代必须由评测驱动。</h2>
-                <p>我为独立开发的项目搭建了 <span class="keep-phrase">Agent 评测基建和 AutoRubric 流水线。</span></p>
-                <p><strong class="keep-phrase">自建回归评测集</strong>，覆盖项目能力边界全场景，以<span class="keep-phrase">真实Case</span>耦合Agent优化和<span class="keep-phrase">评测器迭代的<strong>双循环</strong></span></p>
+                <p>我为售后 Agent 搭建了<strong class="keep-phrase">回归评测集</strong>，用真实案例检查回答与工具调用。</p>
+                <p>在 MindTrace，我用 <strong class="keep-phrase">AutoRubric</strong> 从作者的偏好中提炼日记追问的评分规则。</p>
               </section>
             </div>
           </div>
@@ -960,7 +983,7 @@ button:focus:not(:focus-visible) { outline: none; }
             <section class="directory-group directory-group--personal" aria-labelledby="personal-directory-title">
               <h3 id="personal-directory-title">个人项目</h3>
               <ul>
-                <li><a href="#card-rag"><span>RAG · 知识问答与 Agent</span></a></li>
+                <li><a href="#card-rag"><span>私有知识库问答与售后 Agent</span></a></li>
                 <li><a href="#card-journal"><span>MindTrace · 日迹</span></a></li>
               </ul>
             </section>
@@ -1291,26 +1314,17 @@ const galleryGroups = {
     ]
   },
   "rag": {
-    "title": "RAG · 知识问答与 Agent",
+    "title": "私有知识库问答与售后 Agent",
     "meta": "个人独立开发",
     "projects": [
       {
         "scene": "rag",
         "theme": "rag",
-        "headline": "能查资料、能执行任务的知识 Agent",
-        "summary": "可自部署的知识助手，检索私有文档并调用工具。用实际售后 Case 迭代 Agent 和评分规则。",
-        "role": "独立开发文档索引、问答、Agent 运行时和评测。",
+        "headline": "查私有文档，也能调用工具完成任务",
+        "summary": "支持本地部署。回答可回查文档原文，工具调用和执行结果可逐步查看。",
+        "role": "清洗与脱敏 <strong>2,305 条售后消息、35 份文档</strong>，基于飞书与豆包工作的真实售后场景，独立开发知识助手和评测系统。",
         "demo": "查差旅制度并计算报销上限",
-        "sections": [
-          {
-            "title": "检索有依据",
-            "text": "普通问答和 Agent 共用关键词与语义检索，问答按本次证据校验引用。"
-          },
-          {
-            "title": "执行过程可见",
-            "text": "工具调用校验权限、参数和预算，前端逐步展示调用及结果。"
-          }
-        ],
+        "sections": [],
         "frames": [
           "准备发送任务",
           "查看执行过程"
@@ -1321,7 +1335,7 @@ const galleryGroups = {
             "https://caydenzheng.github.io/RAG/?mode=agent"
           ],
           [
-            "查看 RAG 源码",
+            "查看项目源码",
             "https://github.com/CaydenZheng/RAG"
           ]
         ]
@@ -1341,8 +1355,12 @@ const galleryGroups = {
         "demo": "从一篇日记进入思考引导",
         "sections": [
           {
-            "title": "回响可回看原文",
-            "text": "从相关旧日记提取可核对的片段，关联不明确时留空。"
+            "title": "01 · Agent 开发",
+            "text": "独立开发本地优先的 AI 日记应用，实现「写日记 → 生成 1–3 道问题 → 回答 → 洞察」，支持单题反馈换题、旧日记回响和原文回查。"
+          },
+          {
+            "title": "02 · 评测",
+            "text": "搭建 <strong>6 条评分规则、17 道自建人工标注题</strong>，评委与人工的一致率从 <strong>83.3% 提升到 99.0%</strong>（96 项判定）。固定评委后，用 <strong>20 篇脱敏日记</strong>验证生成改动，问句六项全过率从 <strong>66.7% 提升到 72.0%</strong>。"
           }
         ],
         "source": "演示日记取材于李彦宏的智能组织演讲。",
@@ -1514,41 +1532,22 @@ const galleryEvidence = (() => {
         '</div></div>',
     },
     rag: {
-      title: '以 Case 为枢纽的评测双闭环',
-      content:
-        steps([
-          ['定义 Case', '用户问题、可用证据和预期行为。'],
-          ['执行并记录', '保留 Agent 的回答、工具调用与轨迹。'],
-          ['评分并归因', '用 Rubric 对照证据，检查问题出在执行还是评分。'],
-        ]) +
-        '<div class="evidence-branches"><div class="evidence-branch"><h5>Agent 优化</h5><p>按轨迹定位问题 → 修改实现 → 固定 Case 对照冻结基线</p><span>↺ 沉淀为回归用例</span></div>' +
-        '<div class="evidence-branch"><h5>Case 与 Rubric 优化</h5><p>复核漏判或覆盖缺口 → 修订规则 → 用原回答比较新旧口径</p><span>↺ 更新评测依据与版本</span></div></div>' +
-        '<p class="evidence-result"><strong>2 次 → 0 次</strong><span>固定售后案例的意图结构错误，对照与候选版本各跑 3 次。</span></p>' +
-        disclosure('展开一个脱敏售后 Case',
-          table(['归因', '证据', '处理'], [
-            ['Agent 执行', '意图输出字段缺失，引发额外修复调用。', '对齐提示示例与解析约定，同一案例各跑 3 次，结构错误由 2 次降为 0 次。'],
-            ['Rubric 校准', '评分器漏掉了把“更新保留数据”扩大成“重装也保留”的承诺。', '用原回答按证据边界复核。附加评分器尚未通过校准。'],
-          ], '售后 Case 的两类问题') +
-          '<p class="evidence-note">结果来自开发回归，使用固定售后案例与冻结的 B0 对照。</p>'),
-    },
-    journal: {
-      title: 'AutoRubric · 从作者偏好到规则',
-      content:
-        steps([
-          ['采集作者偏好', '20 篇开发记录各生成两次主问题，打乱顺序后由作者标注。'],
-          ['挖掘候选规则', '从偏好对归纳规则，清洗去重并核验来源。'],
-          ['测试稳定性', '交换呈现顺序，按事件分组复核规则。'],
-          ['对照基线', '比较直接判断、固定 Rubric 和自动规则。'],
-        ]) +
-        '<div class="evidence-funnel"><div><strong>41</strong><span>原始规则</span></div><div><strong>13</strong><span>清洗后规则</span></div><div><strong>5</strong><span>通过来源核验</span></div></div>' +
-        '<p class="evidence-note">5 条规则都来自同一案例。首轮开发实验尚未证明自动规则优于基线。</p>' +
-        disclosure('展开首轮基线对照',
-          table(['评估条件', '稳定方向匹配作者', '稳定方向覆盖'], [
-            ['直接比较', '2/7', '3/7'],
-            ['固定人工 Rubric', '0/7', '1/7'],
-            ['自动规则', '1/7', '1/7'],
-          ], 'AutoRubric 开发实验对照') +
-          '<p class="evidence-note">同一筛选分区的 7 对明确偏好。每对正反顺序各评 3 次，只有 6 次方向一致才计为稳定。</p>'),
+      title: '开发与实测',
+      content: `
+        <div class="rag-columns">
+          <section class="rag-part"><h5><span>01</span> Agent 开发</h5>
+            <dl><dt>知识检索</dt><dd>结合 BM25 关键词检索、向量召回与重排，回答可追溯到原文。86 条内部标注查询的 <strong class="nowrap">Recall@5 为 99.56%</strong>。</dd></dl>
+            <dl><dt>工具执行</dt><dd>Agent 自行查 FAQ、读文档或向用户追问。遇到同步报错，先判断缺失信息能否查到；需要现场信息时，停止检索并转人工。</dd></dl>
+            <div class="rag-result"><p class="rag-metric"><b>累计追加检索</b><strong>14 → 0 次</strong></p>
+              <p class="rag-note">同一报错、相同 FAQ 结果，各测 12 次。合格答复 <b class="nowrap">8/12 → 12/12</b>，从复查到答完的平均 Token 用量<b class="nowrap">下降 44.4%</b>。</p></div>
+          </section>
+          <section class="rag-part"><h5><span>02</span> 评测系统</h5>
+            <dl><dt>评测集与接口</dt><dd><strong>86 道内部售后题</strong>，另设 9 个工具场景、3 个双轮对话场景。通过 API 运行、评分、对比版本，回看每一步的调用与证据。</dd></dl>
+            <dl><dt>Rubric 与裁判校准</dt><dd>设计 <strong>12 类通用评分规则</strong>，覆盖回答、意图、证据、工具决策和表达。6 张核心回归卡展开为 <strong class="nowrap">121 个评分项</strong>。</dd></dl>
+            <div class="rag-result"><p class="rag-metric"><b>与人工判定一致</b><strong>7/25 → 17/25</strong></p>
+              <p class="rag-note">固定原回答和工具轨迹，比较同一组 25 个争议项。结果仅代表这组开发样本。</p></div>
+          </section>
+        </div>`,
     },
     search: {
       title: '三种建库方案的 Top 10 对照',
@@ -2070,10 +2069,10 @@ function renderSlides(project, twoFrames = true) {
         <span class="case-frame-status" role="status">${project.frames[0]}</span>
       </figure>
     </div>
-    <section class="case-evidence" aria-labelledby="case-evidence-title">
+    ${evidence ? `<section class="case-evidence" aria-labelledby="case-evidence-title">
       <h4 id="case-evidence-title">${evidence.title}</h4>
       ${evidence.content}
-    </section>
+    </section>` : ''}
     ${sections ? `<div class="case-details">${sections}</div>` : ''}
     ${links ? `<div class="case-links">${links}</div>` : ''}
     ${project.source ? `<p class="case-source">${project.source}</p>` : ''}`;
