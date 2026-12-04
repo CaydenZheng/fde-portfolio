@@ -199,6 +199,9 @@ button:focus:not(:focus-visible) { outline: none; }
 .case-details h4 { margin: 0 0 6px; font-size: 1.0625rem; line-height: 1.4; }
 .case-details section:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .case-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; font-size: .875rem; color: #295742; }
+.case-intro .case-report-links { display: grid; margin-top: 9px; gap: 4px; }
+.case-intro .case-report-links p { font-size: .8125rem; line-height: 1.55; }
+.case-report-links a { margin-right: .55em; white-space: nowrap; }
 .case-source { margin: 18px 0 0; font-size: .8125rem; line-height: 1.6; color: var(--muted); }
 
 @media (max-width: 1050px) {
@@ -965,11 +968,11 @@ button:focus:not(:focus-visible) { outline: none; }
             <div class="thought-points">
               <section aria-labelledby="field-title">
                 <h2 id="field-title">AI 落地，要对齐真实需求</h2>
-                <p>真实的一线，需要厘清杂乱的数据，模糊的边界，确定才能判断 AI 落地如何取舍，<span class="keep-phrase">以及如何</span><strong class="keep-phrase">量化 AI 提效的成果</strong>。</p>
+                <p>在真实的一线，需要梳理杂乱的数据、厘清模糊的边界，才能判断 AI 落地如何取舍，<span class="keep-phrase">以及如何</span><strong class="keep-phrase">量化 AI 提效的成果</strong>。</p>
               </section>
               <section aria-labelledby="evaluation-title">
                 <h2 id="evaluation-title">Agent 迭代必须由评测驱动。</h2>
-                <p>我为售后 Agent 搭建了<strong class="keep-phrase">回归评测集</strong>，用真实案例检查回答与工具调用。</p>
+                <p>我参考 DeepEval 自建售后回归评测，用真实案例驱动<strong class="keep-phrase">双循环</strong>。固定评分规则，复测并优化 Agent。固定回答和轨迹，<strong class="keep-phrase">用人工判定校准评测器</strong>。</p>
                 <p>在 MindTrace，我用 <strong class="keep-phrase">AutoRubric</strong> 从作者的偏好中提炼日记追问的评分规则。</p>
               </section>
             </div>
@@ -1322,7 +1325,11 @@ const galleryGroups = {
         "theme": "rag",
         "headline": "查私有文档，也能调用工具完成任务",
         "summary": "支持本地部署。回答可回查文档原文，工具调用和执行结果可逐步查看。",
-        "role": "清洗与脱敏 <strong>2,305 条售后消息、35 份文档</strong>，基于飞书与豆包工作的真实售后场景，独立开发知识助手和评测系统。",
+        "role": "清洗与脱敏 <strong>2,305 条售后消息、35 份文档</strong>，基于飞书与豆包工作的真实售后场景，独立开发知识助手，并参考 <strong>DeepEval</strong> 自建售后评测系统。",
+        "reports": [
+          ["Agent 优化报告", "https://github.com/CaydenZheng/RAG/blob/0747216d03fe728de7da0b20464e3159067c56ca/evalution/technical-report/report.md", "对照答复质量、检索次数和 Token 用量。"],
+          ["评测器校准报告", "https://github.com/CaydenZheng/RAG/blob/0747216d03fe728de7da0b20464e3159067c56ca/evalution/evaluator-report/report.md", "用同一份轨迹重评，核对评测器与人工的分歧。"]
+        ],
         "demo": "查差旅制度并计算报销上限",
         "sections": [],
         "frames": [
@@ -1352,6 +1359,10 @@ const galleryGroups = {
         "headline": "让日记里的思考继续下去",
         "summary": "AI 根据日记原文追问，用户回答后生成洞察。我用 AutoRubric 评估怎样的追问值得回答。",
         "role": "独立开发日记应用、AI 反思功能和评测机制。",
+        "reports": [
+          ["追问评测器报告", "https://github.com/CaydenZheng/mindtrace-web/blob/e175a71c4fb7c925a28dbae5e2545245e6fe30b9/evaluation/technical-report/report.md", "用人工标注检验评测器能否判准六项规则。"],
+          ["追问生成优化报告", "https://github.com/CaydenZheng/mindtrace-web/blob/e175a71c4fb7c925a28dbae5e2545245e6fe30b9/evaluation/generation-report/report.md", "对照两版生成指令的首问质量。"]
+        ],
         "demo": "从一篇日记进入思考引导",
         "sections": [
           {
@@ -2053,12 +2064,14 @@ function renderSlides(project, twoFrames = true) {
     const links = project.links?.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join('');
     const sections = project.sections.map(({ title, text }) => `<section><h4>${title}</h4><p>${text}</p></section>`).join('');
     const evidence = galleryEvidence[project.scene];
+    const reports = project.reports?.map(([name, url, description]) => `<p><a href="${url}" target="_blank" rel="noopener">${name}</a>${description}</p>`).join('');
     panel.innerHTML = `<div class="case-overview">
       <div class="case-intro">
         <span class="case-kind">${group.meta}</span>
         <h3>${project.headline}</h3>
         <p>${project.summary}</p>
         <p class="case-role"><strong>我的工作</strong> ${project.role}</p>
+        ${reports ? `<nav class="case-links case-report-links" aria-label="完整评测报告">${reports}</nav>` : ''}
       </div>
       <figure class="case-preview">
         <figcaption><span>操作演示</span> ${project.demo}</figcaption>
